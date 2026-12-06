@@ -122,6 +122,7 @@ def test_output_defangs_links_from_every_place_they_appear():
 BANNED_IMPORTS = {"socket", "http", "urllib.request", "requests", "ftplib", "smtplib",
                   "telnetlib", "ssl", "asyncio", "logging", "sqlite3", "shelve",
                   "pickle", "dbm", "tempfile", "shutil", "subprocess", "webbrowser"}
+BOT_ALLOWED_HTTP_IMPORTS = {"http.server", "http.client"}
 WRITE_CALLS = {"open", "write_text", "write_bytes", "mkdir", "makedirs", "dump"}
 
 
@@ -140,8 +141,18 @@ def test_source_has_no_network_or_storage_imports():
             else:
                 continue
             for module in modules:
+                if name == "bot.py" and module in BOT_ALLOWED_HTTP_IMPORTS:
+                    continue
                 assert module not in BANNED_IMPORTS and module.split(".")[0] not in {
                     "socket", "http", "requests", "logging", "sqlite3", "pickle"}, (name, module)
+
+
+def test_simulate_forward_works_with_sockets_blocked():
+    def work():
+        with redirect_stdout(io.StringIO()):
+            assert main(["simulate-forward", "--demo", "sms-scam", "--caregiver"]) == 0
+            assert main(["simulate-forward", "--demo", "email-scam", "--format", "json"]) == 0
+    assert run_with_sockets_blocked(work) == []
 
 
 def test_only_the_cli_reads_or_writes_files():

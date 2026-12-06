@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "senior-scam-shield"
+version = "0.2.0"
+description = "Offline multi-channel scam detector for older adults with a forward-to-check bot server and large-print Share Target PWA."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+senior-scam-shield = "senior_scam_shield.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["senior_scam_shield*"]

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Senior Scam Shield">
+  <rect width="512" height="512" rx="96" fill="#1a365d"/>
+  <path d="M256 68 L412 124 V246 C412 348 344 416 256 448 C168 416 100 348 100 246 V124 Z" fill="#faf8f5"/>
+  <path d="M256 102 L380 147 V244 C380 326 325 382 256 410 C187 382 132 326 132 244 V147 Z" fill="#1a365d"/>
+  <path d="M196 254 L238 296 L324 202" fill="none" stroke="#faf8f5" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

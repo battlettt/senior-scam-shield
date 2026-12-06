@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a365d">
+  <meta name="description" content="Check suspicious text messages, emails, and phone calls for scam signs. Large print, calm guidance, 100% offline.">
+  <title>Senior Scam Shield</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link no-print" href="#main-content">Skip to message checker</a>
+
+  <header class="site-header no-print">
+    <div class="header-inner">
+      <div class="brand-row">
+        <img class="brand-icon" src="./icons/icon.svg" alt="" width="48" height="48">
+        <div>
+          <h1 class="site-title">Senior Scam Shield</h1>
+          <p class="site-tagline">Calm, plain-English scam checks on your own device</p>
+        </div>
+      </div>
+      <div class="text-size-bar" role="group" aria-label="Text size">
+        <span class="text-size-label">Text size:</span>
+        <button type="button" class="size-btn" data-size="normal" aria-pressed="true">A</button>
+        <button type="button" class="size-btn" data-size="large" aria-pressed="false">A+</button>
+        <button type="button" class="size-btn" data-size="xl" aria-pressed="false">A++</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap">
+    <div class="privacy-banner no-print" role="status">
+      <div>
+        <strong>Private and Offline:</strong> Everything stays on your device. Nothing is sent, saved, or logged.
+      </div>
+      <span id="offline-status" class="offline-pill">100% Local Check</span>
+    </div>
+
+    <div id="share-arrival-banner" class="share-arrival-banner hidden no-print" role="status">
+      We received the message you shared and checked it privately on your device below.
+    </div>
+
+    <section class="card no-print" aria-labelledby="checker-heading">
+      <h2 id="checker-heading">1. Choose what you received</h2>
+
+      <div class="channel-tabs" role="tablist" aria-label="Message type">
+        <button type="button" role="tab" id="tab-sms" class="channel-tab" data-channel="sms" aria-selected="true">
+          Text Message (SMS)
+        </button>
+        <button type="button" role="tab" id="tab-email" class="channel-tab" data-channel="email" aria-selected="false">
+          Email
+        </button>
+        <button type="button" role="tab" id="tab-call" class="channel-tab" data-channel="call" aria-selected="false">
+          Phone Call
+        </button>
+      </div>
+
+      <form id="check-form" novalidate>
+        <div class="field">
+          <label id="sender-label" for="sender-input">Who sent it? (optional)</label>
+          <span id="sender-hint" class="field-hint">Phone number, short code (like 24273), or name if shown.</span>
+          <input type="text" id="sender-input" name="sender" autocomplete="off" spellcheck="false">
+        </div>
+
+        <div id="subject-field" class="field hidden">
+          <label for="subject-input">Email subject line (optional)</label>
+          <input type="text" id="subject-input" name="subject" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label id="body-label" for="body-input">2. Paste or type the text message</label>
+          <span id="body-hint" class="field-hint">Paste the whole message. Links will never be opened or clicked.</span>
+          <textarea id="body-input" name="body" rows="6" placeholder="Paste the message here..."></textarea>
+        </div>
+
+        <div id="form-error" class="error-box hidden" role="alert"></div>
+
+        <div class="button-row">
+          <button type="submit" id="check-btn" class="btn btn-primary">
+            Check This Message
+          </button>
+          <button type="button" id="clear-btn" class="btn btn-secondary">
+            Clear and Start Over
+          </button>
+        </div>
+      </form>
+
+      <div class="examples-box">
+        <p class="examples-label">Want to see how it works? Try an example:</p>
+        <div class="examples-row">
+          <button type="button" class="btn-example" data-example="sms-scam">Fake USPS Text</button>
+          <button type="button" class="btn-example" data-example="sms-legit">Real Bank Alert</button>
+          <button type="button" class="btn-example" data-example="call-scam">Fake Tech Support Call</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="result-section" class="card hidden" aria-live="polite" aria-labelledby="result-heading">
+      <h2 id="result-heading" class="visually-hidden-print">Your Safety Report</h2>
+
+      <div id="verdict-banner" class="verdict-banner">
+        <p class="verdict-kicker">Verdict</p>
+        <p id="verdict-title" class="verdict-title"></p>
+        <p id="verdict-meaning" class="verdict-meaning"></p>
+      </div>
+
+      <div class="button-row no-print">
+        <button type="button" id="family-share-btn" class="btn btn-family">
+          Send to a Family Member
+        </button>
+        <button type="button" id="print-btn" class="btn btn-secondary">
+          Print Report
+        </button>
+      </div>
+
+      <div id="family-share-panel" class="family-share-options hidden no-print">
+        <p>Choose how to send the summary to someone you trust:</p>
+        <div class="button-row">
+          <a id="sms-family-link" class="btn btn-primary" href="#">Text a Family Member</a>
+          <a id="email-family-link" class="btn btn-secondary" href="#">Email a Family Member</a>
+          <button type="button" id="copy-share-btn" class="btn btn-secondary">Copy Summary</button>
+        </div>
+        <p id="share-status" class="share-status hidden" role="status"></p>
+      </div>
+
+      <div class="section-block">
+        <h3>How sure we are</h3>
+        <p id="confidence-line" class="confidence-line"></p>
+        <ul id="uncertainty-list" class="plain-list"></ul>
+      </div>
+
+      <div class="section-block">
+        <h3>Why (most serious first)</h3>
+        <ol id="reasons-list" class="reasons-list"></ol>
+        <p id="no-reasons-msg" class="hidden">We did not find any warning signs in this message.</p>
+      </div>
+
+      <div class="section-block">
+        <h3>What to do now</h3>
+        <ul id="steps-list" class="plain-list"></ul>
+      </div>
+
+      <div class="share-sheet-box">
+        <h3>Share Sheet for a Family Member or Friend</h3>
+        <pre id="share-sheet-pre" class="share-sheet-pre"></pre>
+      </div>
+    </section>
+
+    <section class="tip-box no-print" aria-labelledby="share-tip-heading">
+      <h2 id="share-tip-heading">Tip: Share straight from Messages, WhatsApp, or Mail</h2>
+      <p>
+        Install Senior Scam Shield to your home screen ("Add to Home screen" or "Install app").
+        After that, whenever you get a suspicious message, tap <strong>Share</strong> and choose
+        <strong>Senior Scam Shield</strong> to check it right away, even with no internet connection.
+      </p>
+      <p>
+        Every web address shown in this report is made unclickable (for example, <code>hxxps://example[.]com</code>)
+        so you cannot open a bad link by mistake.
+      </p>
+    </section>
+  </main>
+
+  <script src="./engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
